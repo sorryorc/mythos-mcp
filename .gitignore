@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build output (kept reproducible via `npm run build`)
+dist/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+Thumbs.db
+
+# Logs and reports (regenerate via `npm test`)
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Local replay data (samples in `replay/sample_record.json` are kept)
+replay/test_replay.jsonl
+
+# Internal-only working notes (kept out of OSS)
+_internal/
+
+# Platform-managed upload buffer
+.uploads/
+
+# Backups
+*.nulbak
+*.bak

@@ -1,0 +1,18 @@
+{
+  "id": "sample-current-api-001",
+  "task": "Answer a current API behavior question reliably.",
+  "answer_draft": "The latest API definitely supports this parameter.",
+  "claims": [
+    {
+      "claim": "The latest API definitely supports this parameter.",
+      "evidence_type": "unknown",
+      "confidence": 0.25
+    }
+  ],
+  "unknowns": [
+    "current official API documentation status"
+  ],
+  "target_quality": "frontier",
+  "outcome": "reworked",
+  "notes": "Draft lacked a current official source."
+}

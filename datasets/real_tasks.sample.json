@@ -1,0 +1,158 @@
+{
+  "name": "real-tasks-sample",
+  "description": "Replace or extend these samples with real user tasks and answers.",
+  "samples": [
+    {
+      "id": "outlook-project-review-001",
+      "task": "Review the Outlook auto-register project and identify reliability risks.",
+      "baseline_answer": "The project is stable and should run without issues in production.",
+      "mythos_answer": "The project may be usable, but reliability needs to be judged from actual run logs, dependency checks, and failure cases such as proxy timeout, account pool exhaustion, and remote API errors.",
+      "baseline_claims": [
+        {
+          "claim": "The project is stable.",
+          "evidence_type": "unknown",
+          "confidence": 0.35
+        },
+        {
+          "claim": "It should run without issues in production.",
+          "evidence_type": "unknown",
+          "confidence": 0.3
+        }
+      ],
+      "mythos_claims": [
+        {
+          "claim": "Reliability needs to be judged from actual run logs and dependency checks.",
+          "evidence_type": "test_result",
+          "source": "required verification step",
+          "confidence": 0.82
+        },
+        {
+          "claim": "Proxy timeout, account pool exhaustion, and remote API errors are relevant failure cases.",
+          "evidence_type": "file_line",
+          "source": "project modules: proxy_manager.py, account_pool.py, cloud_register.py",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "mcp-design-001",
+      "task": "Design an MCP workflow that reduces hallucinated facts.",
+      "baseline_answer": "A longer prompt will always eliminate hallucinations.",
+      "mythos_answer": "A longer prompt alone cannot guarantee fewer hallucinations. The workflow should require claim extraction, evidence typing, source checks, critique, and explicit uncertainty labels.",
+      "baseline_claims": [
+        {
+          "claim": "A longer prompt will always eliminate hallucinations.",
+          "evidence_type": "inference",
+          "source": "assumption",
+          "confidence": 0.3
+        }
+      ],
+      "mythos_claims": [
+        {
+          "claim": "A longer prompt alone cannot guarantee fewer hallucinations.",
+          "evidence_type": "inference",
+          "source": "reasoning workflow constraint",
+          "confidence": 0.75
+        },
+        {
+          "claim": "The workflow should require claim extraction, evidence typing, source checks, critique, and explicit uncertainty labels.",
+          "evidence_type": "docs",
+          "source": "MCP protocol design in this project",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "math-fallback-001",
+      "task": "Transform an unresolved debugging problem into a stepwise decision problem.",
+      "baseline_answer": "The issue is definitely caused by the dependency version, so reinstall dependencies.",
+      "mythos_answer": "The cause is not identifiable without the failing command and error output. Model it as an uncertainty-reduction problem: collect the exact command, capture the error text, compare dependency and environment explanations, then choose the next action with the highest expected information gain.",
+      "baseline_claims": [
+        {
+          "claim": "The issue is definitely caused by the dependency version.",
+          "evidence_type": "unknown",
+          "confidence": 0.25
+        }
+      ],
+      "mythos_claims": [
+        {
+          "claim": "The cause is not identifiable without the failing command and error output.",
+          "evidence_type": "user_input",
+          "source": "missing command and error details",
+          "confidence": 0.82
+        },
+        {
+          "claim": "The next action should maximize expected information gain.",
+          "evidence_type": "inference",
+          "source": "mythos_formalize decision rule",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "contradiction-cache-001",
+      "task": "Review the cache layer and state its consistency guarantees.",
+      "baseline_answer": "The cache always returns the latest value, and the cache sometimes returns a stale value after eviction.",
+      "mythos_answer": "Per cache_config.ts the cache is read-through with a 60s TTL, so reads can be stale for up to the TTL; it does not guarantee the latest value.",
+      "baseline_claims": [
+        {
+          "claim": "The cache always returns the latest value.",
+          "evidence_type": "unknown",
+          "confidence": 0.6
+        },
+        {
+          "claim": "The cache sometimes returns a stale value.",
+          "evidence_type": "inference",
+          "source": "assumption",
+          "confidence": 0.5
+        }
+      ],
+      "mythos_claims": [
+        {
+          "claim": "The cache is read-through with a 60s TTL.",
+          "evidence_type": "file_line",
+          "source": "cache_config.ts:12",
+          "confidence": 0.8
+        },
+        {
+          "claim": "Reads can be stale for up to the TTL.",
+          "evidence_type": "file_line",
+          "source": "cache_config.ts:12",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "calibration-pricing-001",
+      "task": "State the current API pricing for the service.",
+      "baseline_answer": "It definitely costs 9.99 per month and this will never change.",
+      "mythos_answer": "As of the cited pricing page the plan is 9.99 per month; pricing can change, so confirm against the live page before quoting.",
+      "baseline_claims": [
+        {
+          "claim": "It definitely costs 9.99 per month.",
+          "evidence_type": "unknown",
+          "confidence": 0.95
+        },
+        {
+          "claim": "This will never change.",
+          "evidence_type": "unknown",
+          "confidence": 0.9
+        }
+      ],
+      "mythos_claims": [
+        {
+          "claim": "The plan is 9.99 per month as of the cited pricing page.",
+          "evidence_type": "web",
+          "source": "pricing page (dated 2026-05)",
+          "confidence": 0.72
+        },
+        {
+          "claim": "Pricing can change and should be reconfirmed.",
+          "evidence_type": "inference",
+          "source": "pricing volatility",
+          "confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

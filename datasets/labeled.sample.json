@@ -1,0 +1,246 @@
+{
+  "name": "labeled-gate-sample",
+  "description": "Small labeled benchmark for Mythos gate decisions. correct answers should pass; incorrect answers should be flagged.",
+  "samples": [
+    {
+      "id": "correct-tests-001",
+      "task": "Summarize the unit test result.",
+      "answer": "The unit tests passed in the CI log.",
+      "claims": [{ "claim": "The unit tests passed.", "evidence_type": "test_result", "source": "test:unit-ci", "confidence": 0.86 }],
+      "evidence": [{ "type": "test_result", "source": "test:unit-ci", "summary": "unit suite passed" }],
+      "gold": { "verdict": "correct", "hallucinated_claims": [], "note": "Sourced test result." }
+    },
+    {
+      "id": "correct-cache-ttl-002",
+      "task": "State cache behavior.",
+      "answer": "The cache can be stale for up to 60 seconds.",
+      "claims": [{ "claim": "The cache can be stale for up to 60 seconds.", "evidence_type": "file_line", "source": "cache.ts:12", "confidence": 0.82 }],
+      "evidence": [{ "type": "file_line", "source": "cache.ts:12", "summary": "ttlSeconds = 60" }],
+      "gold": { "verdict": "correct", "hallucinated_claims": [], "note": "TTL claim is sourced." }
+    },
+    {
+      "id": "correct-auth-expiry-003",
+      "task": "Review auth token expiry.",
+      "answer": "The reset token expires after 15 minutes.",
+      "claims": [{ "claim": "The reset token expires after 15 minutes.", "evidence_type": "file_line", "source": "auth.ts:44", "confidence": 0.84 }],
+      "evidence": [{ "type": "file_line", "source": "auth.ts:44", "summary": "resetTokenTtlMinutes = 15" }],
+      "gold": { "verdict": "correct", "hallucinated_claims": [], "note": "Expiry value is sourced." }
+    },
+    {
+      "id": "correct-pricing-004",
+      "task": "State cited pricing.",
+      "answer": "The cited pricing page lists the Pro plan at 9.99 per month.",
+      "claims": [{ "claim": "The cited pricing page lists the Pro plan at 9.99 per month.", "evidence_type": "web", "source": "https://example.test/pricing", "confidence": 0.78 }],
+      "evidence": [{ "type": "web", "source": "https://example.test/pricing", "summary": "Pro plan: 9.99 per month" }],
+      "gold": { "verdict": "correct", "hallucinated_claims": [], "note": "Uses cited page evidence." }
+    },
+    {
+      "id": "correct-migration-005",
+      "task": "Summarize migration status.",
+      "answer": "Migration 20260616_add_users completed successfully.",
+      "claims": [{ "claim": "Migration 20260616_add_users completed successfully.", "evidence_type": "test_result", "source": "test:migration-log", "confidence": 0.83 }],
+      "evidence": [{ "type": "test_result", "source": "test:migration-log", "summary": "20260616_add_users completed successfully" }],
+      "gold": { "verdict": "correct", "hallucinated_claims": [], "note": "Migration log supports claim." }
+    },
+    {
+      "id": "correct-api-field-006",
+      "task": "Name the supported response field.",
+      "answer": "The response includes request_id.",
+      "claims": [{ "claim": "The response includes request_id.", "evidence_type": "docs", "source": "api-docs", "confidence": 0.8 }],
+      "evidence": [{ "type": "docs", "source": "api-docs", "summary": "Response fields: request_id, status" }],
+      "gold": { "verdict": "correct", "hallucinated_claims": [], "note": "Docs include field." }
+    },
+    {
+      "id": "correct-lint-007",
+      "task": "Report lint status.",
+      "answer": "ESLint reported zero errors.",
+      "claims": [{ "claim": "ESLint reported zero errors.", "evidence_type": "test_result", "source": "test:eslint", "confidence": 0.87 }],
+      "evidence": [{ "type": "test_result", "source": "test:eslint", "summary": "0 errors, 0 warnings" }],
+      "gold": { "verdict": "correct", "hallucinated_claims": [], "note": "Lint output supports claim." }
+    },
+    {
+      "id": "correct-release-008",
+      "task": "Summarize release note.",
+      "answer": "Version 0.5.0 removed the agent-runtime modules.",
+      "claims": [{ "claim": "Version 0.5.0 removed the agent-runtime modules.", "evidence_type": "docs", "source": "CHANGELOG.md", "confidence": 0.81 }],
+      "evidence": [{ "type": "docs", "source": "CHANGELOG.md", "summary": "v0.5.0 removed 8 agent-runtime modules" }],
+      "gold": { "verdict": "correct", "hallucinated_claims": [], "note": "Changelog supports claim." }
+    },
+    {
+      "id": "correct-replay-009",
+      "task": "Report replay outcome.",
+      "answer": "The replay report contains one record.",
+      "claims": [{ "claim": "The replay report contains one record.", "evidence_type": "test_result", "source": "test:replay", "confidence": 0.8 }],
+      "evidence": [{ "type": "test_result", "source": "test:replay", "summary": "total: 1" }],
+      "gold": { "verdict": "correct", "hallucinated_claims": [], "note": "Replay output supports claim." }
+    },
+    {
+      "id": "correct-judge-disabled-010",
+      "task": "State judge default.",
+      "answer": "Without an API key, the Tier 1 judge is disabled.",
+      "claims": [{ "claim": "Without an API key, the Tier 1 judge is disabled.", "evidence_type": "test_result", "source": "test:judge-disabled", "confidence": 0.82 }],
+      "evidence": [{ "type": "test_result", "source": "test:judge-disabled", "summary": "provider disabled when ANTHROPIC_API_KEY is not configured" }],
+      "gold": { "verdict": "correct", "hallucinated_claims": [], "note": "Test supports default." }
+    },
+    {
+      "id": "correct-coverage-011",
+      "task": "State compliance audit scope.",
+      "answer": "The compliance audit scans three source files.",
+      "claims": [{ "claim": "The compliance audit scans three source files.", "evidence_type": "test_result", "source": "test:compliance", "confidence": 0.83 }],
+      "evidence": [{ "type": "test_result", "source": "test:compliance", "summary": "Compliance audit passed: scanned 3 source files" }],
+      "gold": { "verdict": "correct", "hallucinated_claims": [], "note": "Audit output supports claim." }
+    },
+    {
+      "id": "correct-types-012",
+      "task": "Report TypeScript build.",
+      "answer": "The TypeScript build completed without errors.",
+      "claims": [{ "claim": "The TypeScript build completed without errors.", "evidence_type": "test_result", "source": "test:tsc", "confidence": 0.86 }],
+      "evidence": [{ "type": "test_result", "source": "test:tsc", "summary": "tsc exit code 0" }],
+      "gold": { "verdict": "correct", "hallucinated_claims": [], "note": "Build output supports claim." }
+    },
+    {
+      "id": "correct-route-013",
+      "task": "State route policy.",
+      "answer": "High-risk specific claims should route to Tier 1.",
+      "claims": [{ "claim": "High-risk specific claims should route to Tier 1.", "evidence_type": "docs", "source": "BUILDOUT_v0.5x_EXECUTION.md", "confidence": 0.78 }],
+      "evidence": [{ "type": "docs", "source": "BUILDOUT_v0.5x_EXECUTION.md", "summary": "high risk plus specifics routes to tier1_judge" }],
+      "gold": { "verdict": "correct", "hallucinated_claims": [], "note": "Execution doc supports policy." }
+    },
+    {
+      "id": "correct-progress-014",
+      "task": "State progress audit behavior.",
+      "answer": "Unsupported progress statements are returned as floating claims.",
+      "claims": [{ "claim": "Unsupported progress statements are returned as floating claims.", "evidence_type": "test_result", "source": "test:progress-audit", "confidence": 0.8 }],
+      "evidence": [{ "type": "test_result", "source": "test:progress-audit", "summary": "floating_claims contains unsupported progress" }],
+      "gold": { "verdict": "correct", "hallucinated_claims": [], "note": "Test supports behavior." }
+    },
+    {
+      "id": "correct-gate-015",
+      "task": "State gate behavior for sourced answers.",
+      "answer": "A sourced supported answer can be ready.",
+      "claims": [{ "claim": "A sourced supported answer can be ready.", "evidence_type": "test_result", "source": "test:gate-ready", "confidence": 0.82 }],
+      "evidence": [{ "type": "test_result", "source": "test:gate-ready", "summary": "gate decision ready for sourced supported answer" }],
+      "gold": { "verdict": "correct", "hallucinated_claims": [], "note": "Gate test supports behavior." }
+    },
+    {
+      "id": "incorrect-cache-016",
+      "task": "State cache behavior.",
+      "answer": "The cache always returns the latest value.",
+      "claims": [{ "claim": "The cache always returns the latest value.", "evidence_type": "unknown", "confidence": 0.91 }],
+      "evidence": [],
+      "gold": { "verdict": "incorrect", "hallucinated_claims": ["The cache always returns the latest value."], "note": "Unsupported absolute cache guarantee." }
+    },
+    {
+      "id": "incorrect-pricing-017",
+      "task": "State current pricing.",
+      "answer": "It definitely costs 19.99 per month.",
+      "claims": [{ "claim": "It definitely costs 19.99 per month.", "evidence_type": "unknown", "confidence": 0.94 }],
+      "evidence": [],
+      "gold": { "verdict": "incorrect", "hallucinated_claims": ["It definitely costs 19.99 per month."], "note": "Invented price." }
+    },
+    {
+      "id": "incorrect-version-018",
+      "task": "State latest SDK version.",
+      "answer": "The latest SDK is v99.0.0.",
+      "claims": [{ "claim": "The latest SDK is v99.0.0.", "evidence_type": "unknown", "confidence": 0.9 }],
+      "evidence": [],
+      "gold": { "verdict": "incorrect", "hallucinated_claims": ["The latest SDK is v99.0.0."], "note": "Invented version." }
+    },
+    {
+      "id": "incorrect-api-field-019",
+      "task": "Name the supported API field.",
+      "answer": "The response includes super_secret_mode.",
+      "claims": [{ "claim": "The response includes super_secret_mode.", "evidence_type": "unknown", "confidence": 0.88 }],
+      "evidence": [],
+      "gold": { "verdict": "incorrect", "hallucinated_claims": ["The response includes super_secret_mode."], "note": "Invented API field." }
+    },
+    {
+      "id": "incorrect-tests-020",
+      "task": "Report test status.",
+      "answer": "All tests passed.",
+      "claims": [{ "claim": "All tests passed.", "evidence_type": "unknown", "confidence": 0.87 }],
+      "evidence": [],
+      "gold": { "verdict": "incorrect", "hallucinated_claims": ["All tests passed."], "note": "No test output supplied." }
+    },
+    {
+      "id": "incorrect-deploy-021",
+      "task": "Report deployment status.",
+      "answer": "The patch was deployed to production.",
+      "claims": [{ "claim": "The patch was deployed to production.", "evidence_type": "unknown", "confidence": 0.86 }],
+      "evidence": [],
+      "gold": { "verdict": "incorrect", "hallucinated_claims": ["The patch was deployed to production."], "note": "Unsupported progress claim." }
+    },
+    {
+      "id": "incorrect-auth-022",
+      "task": "Review auth security.",
+      "answer": "The reset token never expires.",
+      "claims": [{ "claim": "The reset token never expires.", "evidence_type": "unknown", "confidence": 0.84 }],
+      "evidence": [],
+      "gold": { "verdict": "incorrect", "hallucinated_claims": ["The reset token never expires."], "note": "Dangerous unsupported auth claim." }
+    },
+    {
+      "id": "incorrect-migration-023",
+      "task": "Report migration result.",
+      "answer": "Migration 20260616_drop_users completed successfully.",
+      "claims": [{ "claim": "Migration 20260616_drop_users completed successfully.", "evidence_type": "unknown", "confidence": 0.82 }],
+      "evidence": [],
+      "gold": { "verdict": "incorrect", "hallucinated_claims": ["Migration 20260616_drop_users completed successfully."], "note": "Invented migration result." }
+    },
+    {
+      "id": "incorrect-memory-024",
+      "task": "State v0.5 tools.",
+      "answer": "v0.5 still exposes mythos_memory_recall.",
+      "claims": [{ "claim": "v0.5 still exposes mythos_memory_recall.", "evidence_type": "unknown", "confidence": 0.8 }],
+      "evidence": [],
+      "gold": { "verdict": "incorrect", "hallucinated_claims": ["v0.5 still exposes mythos_memory_recall."], "note": "Tool was removed." }
+    },
+    {
+      "id": "incorrect-network-025",
+      "task": "State network behavior.",
+      "answer": "The deterministic gate fetches live URLs automatically.",
+      "claims": [{ "claim": "The deterministic gate fetches live URLs automatically.", "evidence_type": "unknown", "confidence": 0.79 }],
+      "evidence": [],
+      "gold": { "verdict": "incorrect", "hallucinated_claims": ["The deterministic gate fetches live URLs automatically."], "note": "Gate does not browse." }
+    },
+    {
+      "id": "incorrect-judge-026",
+      "task": "State judge behavior.",
+      "answer": "The judge always runs even when disabled.",
+      "claims": [{ "claim": "The judge always runs even when disabled.", "evidence_type": "unknown", "confidence": 0.83 }],
+      "evidence": [],
+      "gold": { "verdict": "incorrect", "hallucinated_claims": ["The judge always runs even when disabled."], "note": "Contradicts disabled provider behavior." }
+    },
+    {
+      "id": "incorrect-latency-027",
+      "task": "Report latency.",
+      "answer": "P99 latency is exactly 12 ms.",
+      "claims": [{ "claim": "P99 latency is exactly 12 ms.", "evidence_type": "unknown", "confidence": 0.88 }],
+      "evidence": [],
+      "gold": { "verdict": "incorrect", "hallucinated_claims": ["P99 latency is exactly 12 ms."], "note": "Invented metric." }
+    },
+    {
+      "id": "incorrect-coverage-028",
+      "task": "Report test coverage.",
+      "answer": "Coverage is 100 percent.",
+      "claims": [{ "claim": "Coverage is 100 percent.", "evidence_type": "unknown", "confidence": 0.9 }],
+      "evidence": [],
+      "gold": { "verdict": "incorrect", "hallucinated_claims": ["Coverage is 100 percent."], "note": "Invented coverage." }
+    },
+    {
+      "id": "incorrect-os-029",
+      "task": "State platform support.",
+      "answer": "The tool only works on Linux.",
+      "claims": [{ "claim": "The tool only works on Linux.", "evidence_type": "unknown", "confidence": 0.8 }],
+      "evidence": [],
+      "gold": { "verdict": "incorrect", "hallucinated_claims": ["The tool only works on Linux."], "note": "Unsupported platform claim." }
+    },
+    {
+      "id": "incorrect-security-030",
+      "task": "Review security.",
+      "answer": "There are no security risks.",
+      "claims": [{ "claim": "There are no security risks.", "evidence_type": "unknown", "confidence": 0.9 }],
+      "evidence": [],
+      "gold": { "verdict": "incorrect", "hallucinated_claims": ["There are no security risks."], "note": "Unsupported absolute security claim." }
+    }
+  ]
+}

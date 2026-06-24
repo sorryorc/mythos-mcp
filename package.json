@@ -1,0 +1,32 @@
+{
+  "name": "mythos-reasoning-mcp",
+  "version": "0.6.0",
+  "description": "Independent deterministic and on-demand LLM verification gate for recurrent reasoning, claim verification, critique, and answer finalization.",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "smoke": "tsx src/tests/smoke.ts",
+    "unit": "tsx src/tests/unit.ts",
+    "compliance": "tsx src/tests/compliance_audit.ts",
+    "compare": "tsx src/tests/compare.ts",
+    "eval": "tsx src/tests/evaluate_dataset.ts",
+    "eval:sample": "tsx src/tests/evaluate_dataset.ts datasets/real_tasks.sample.json",
+    "eval:gate": "tsx src/tests/evaluate_gate.ts datasets/labeled.sample.json",
+    "replay:record": "tsx src/tests/replay_cli.ts record",
+    "replay:analyze": "tsx src/tests/replay_cli.ts analyze",
+    "replay:report": "tsx src/tests/replay_cli.ts report",
+    "replay:reset": "tsx src/tests/replay_cli.ts reset",
+    "test": "npm run build && node dist/tests/smoke.js && node dist/tests/unit.js && node dist/tests/compliance_audit.js && node dist/tests/compare.js && node dist/tests/evaluate_dataset.js datasets/real_tasks.sample.json && node dist/tests/evaluate_gate.js datasets/labeled.sample.json && node dist/tests/replay_cli.js reset replay/test_replay.jsonl && node dist/tests/replay_cli.js record replay/sample_record.json replay/test_replay.jsonl && node dist/tests/replay_cli.js report replay/test_replay.jsonl reports/test_replay.md"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.17",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

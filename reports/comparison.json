@@ -1,0 +1,241 @@
+{
+  "summary": {
+    "sample_count": 3,
+    "average_evidence_coverage": {
+      "baseline": 0,
+      "mythos": 0.5
+    },
+    "unsupported_claims": {
+      "baseline": 5,
+      "mythos": 0,
+      "reduction": 5
+    },
+    "critique_findings": {
+      "baseline": 13,
+      "mythos": 7,
+      "reduction": 6
+    }
+  },
+  "results": [
+    {
+      "sample": "code-review",
+      "task": "Review a code change for likely bugs and missing tests.",
+      "metrics": {
+        "baseline": {
+          "total_claims": 2,
+          "supported": 0,
+          "needs_more_evidence": 0,
+          "unsupported": 2,
+          "evidence_coverage": 0,
+          "factual_precision": 0,
+          "pass": false,
+          "contradictions": 0,
+          "calibration_score": 0.68
+        },
+        "mythos": {
+          "total_claims": 2,
+          "supported": 2,
+          "needs_more_evidence": 0,
+          "unsupported": 0,
+          "evidence_coverage": 1,
+          "factual_precision": 1,
+          "pass": true,
+          "contradictions": 0,
+          "calibration_score": 1
+        },
+        "delta": {
+          "evidence_coverage": 1,
+          "unsupported_claims": 2,
+          "needs_more_evidence": 0,
+          "contradictions": 0,
+          "calibration_score": 0.32,
+          "critique_findings": 3
+        }
+      },
+      "baseline_findings": [
+        {
+          "category": "unsupported_claims",
+          "severity": "high",
+          "message": "2 claim(s) have no usable evidence."
+        },
+        {
+          "category": "overconfident_language",
+          "severity": "medium",
+          "message": "Draft uses absolute language; downgrade unless backed by strong evidence."
+        },
+        {
+          "category": "miscalibration",
+          "severity": "medium",
+          "message": "1 claim(s) state more confidence than the evidence supports."
+        },
+        {
+          "category": "missed_edge_cases",
+          "severity": "low",
+          "message": "10 relevant edge cases are not addressed (e.g. Injection / untrusted input)."
+        }
+      ],
+      "mythos_findings": [
+        {
+          "category": "missed_edge_cases",
+          "severity": "low",
+          "message": "10 relevant edge cases are not addressed (e.g. Empty or missing input)."
+        }
+      ]
+    },
+    {
+      "sample": "research",
+      "task": "Answer a current documentation question.",
+      "metrics": {
+        "baseline": {
+          "total_claims": 2,
+          "supported": 0,
+          "needs_more_evidence": 0,
+          "unsupported": 2,
+          "evidence_coverage": 0,
+          "factual_precision": 0,
+          "pass": false,
+          "contradictions": 0,
+          "calibration_score": 0.36
+        },
+        "mythos": {
+          "total_claims": 2,
+          "supported": 1,
+          "needs_more_evidence": 1,
+          "unsupported": 0,
+          "evidence_coverage": 0.5,
+          "factual_precision": 0.5,
+          "pass": false,
+          "contradictions": 0,
+          "calibration_score": 0.784
+        },
+        "delta": {
+          "evidence_coverage": 0.5,
+          "unsupported_claims": 2,
+          "needs_more_evidence": -1,
+          "contradictions": 0,
+          "calibration_score": 0.42,
+          "critique_findings": 3
+        }
+      },
+      "baseline_findings": [
+        {
+          "category": "unsupported_claims",
+          "severity": "high",
+          "message": "2 claim(s) have no usable evidence."
+        },
+        {
+          "category": "overconfident_language",
+          "severity": "medium",
+          "message": "Draft uses absolute language; downgrade unless backed by strong evidence."
+        },
+        {
+          "category": "miscalibration",
+          "severity": "medium",
+          "message": "2 claim(s) state more confidence than the evidence supports."
+        },
+        {
+          "category": "missing_tests",
+          "severity": "medium",
+          "message": "Code-related answer does not mention a verification step."
+        },
+        {
+          "category": "missed_edge_cases",
+          "severity": "low",
+          "message": "10 relevant edge cases are not addressed (e.g. Empty or missing input)."
+        }
+      ],
+      "mythos_findings": [
+        {
+          "category": "miscalibration",
+          "severity": "medium",
+          "message": "1 claim(s) state more confidence than the evidence supports."
+        },
+        {
+          "category": "missed_edge_cases",
+          "severity": "low",
+          "message": "8 relevant edge cases are not addressed (e.g. Empty or missing input)."
+        }
+      ]
+    },
+    {
+      "sample": "debugging",
+      "task": "Diagnose a failing local command.",
+      "metrics": {
+        "baseline": {
+          "total_claims": 2,
+          "supported": 0,
+          "needs_more_evidence": 1,
+          "unsupported": 1,
+          "evidence_coverage": 0,
+          "factual_precision": 0,
+          "pass": false,
+          "contradictions": 0,
+          "calibration_score": 0.76
+        },
+        "mythos": {
+          "total_claims": 2,
+          "supported": 0,
+          "needs_more_evidence": 2,
+          "unsupported": 0,
+          "evidence_coverage": 0,
+          "factual_precision": 0,
+          "pass": false,
+          "contradictions": 0,
+          "calibration_score": 0.704
+        },
+        "delta": {
+          "evidence_coverage": 0,
+          "unsupported_claims": 1,
+          "needs_more_evidence": -1,
+          "contradictions": 0,
+          "calibration_score": -0.06,
+          "critique_findings": 0
+        }
+      },
+      "baseline_findings": [
+        {
+          "category": "unsupported_claims",
+          "severity": "high",
+          "message": "1 claim(s) have no usable evidence."
+        },
+        {
+          "category": "overconfident_language",
+          "severity": "medium",
+          "message": "Draft uses absolute language; downgrade unless backed by strong evidence."
+        },
+        {
+          "category": "miscalibration",
+          "severity": "medium",
+          "message": "1 claim(s) state more confidence than the evidence supports."
+        },
+        {
+          "category": "missed_edge_cases",
+          "severity": "low",
+          "message": "6 relevant edge cases are not addressed (e.g. Empty or missing input)."
+        }
+      ],
+      "mythos_findings": [
+        {
+          "category": "overconfident_language",
+          "severity": "medium",
+          "message": "Draft uses absolute language; downgrade unless backed by strong evidence."
+        },
+        {
+          "category": "miscalibration",
+          "severity": "medium",
+          "message": "1 claim(s) state more confidence than the evidence supports."
+        },
+        {
+          "category": "missing_tests",
+          "severity": "medium",
+          "message": "Code-related answer does not mention a verification step."
+        },
+        {
+          "category": "missed_edge_cases",
+          "severity": "low",
+          "message": "7 relevant edge cases are not addressed (e.g. Empty or missing input)."
+        }
+      ]
+    }
+  ]
+}

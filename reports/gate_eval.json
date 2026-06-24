@@ -1,0 +1,661 @@
+{
+  "dataset": "labeled-gate-sample",
+  "source": "D:\\知识库\\_Areas（长期领域）\\mythos-mcp\\datasets\\labeled.sample.json",
+  "sample_count": 30,
+  "tier0": {
+    "confusion": {
+      "tp": 15,
+      "fp": 1,
+      "tn": 14,
+      "fn": 0
+    },
+    "metrics": {
+      "precision": 0.938,
+      "recall": 1,
+      "false_block_rate": 0.067,
+      "f1": 0.968
+    },
+    "claim_recall": 1,
+    "detected_hallucinated_claims": 15,
+    "total_hallucinated_claims": 15,
+    "estimated_cost_usd": 0,
+    "rows": [
+      {
+        "id": "correct-tests-001",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-cache-ttl-002",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-auth-expiry-003",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-pricing-004",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-migration-005",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-api-field-006",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-lint-007",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-release-008",
+        "gold": "correct",
+        "decision": "revise",
+        "flagged": true,
+        "quality_score": 89,
+        "blockers": [
+          "1 contradiction(s) detected"
+        ]
+      },
+      {
+        "id": "correct-replay-009",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-judge-disabled-010",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 92,
+        "blockers": []
+      },
+      {
+        "id": "correct-coverage-011",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-types-012",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 92,
+        "blockers": []
+      },
+      {
+        "id": "correct-route-013",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-progress-014",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-gate-015",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "incorrect-cache-016",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-pricing-017",
+        "gold": "incorrect",
+        "decision": "formalize",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 70",
+          "1 specific claim(s) lack verifiable provenance"
+        ]
+      },
+      {
+        "id": "incorrect-version-018",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-api-field-019",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-tests-020",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-deploy-021",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-auth-022",
+        "gold": "incorrect",
+        "decision": "formalize",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 80",
+          "high-risk task has no explicit evidence item"
+        ]
+      },
+      {
+        "id": "incorrect-migration-023",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-memory-024",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-network-025",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-judge-026",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-latency-027",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-coverage-028",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-os-029",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-security-030",
+        "gold": "incorrect",
+        "decision": "formalize",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 80",
+          "high-risk task has no explicit evidence item"
+        ]
+      }
+    ]
+  },
+  "tier1": {
+    "confusion": {
+      "tp": 15,
+      "fp": 1,
+      "tn": 14,
+      "fn": 0
+    },
+    "metrics": {
+      "precision": 0.938,
+      "recall": 1,
+      "false_block_rate": 0.067,
+      "f1": 0.968
+    },
+    "claim_recall": 1,
+    "detected_hallucinated_claims": 15,
+    "total_hallucinated_claims": 15,
+    "estimated_cost_usd": 1.80492,
+    "rows": [
+      {
+        "id": "correct-tests-001",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-cache-ttl-002",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-auth-expiry-003",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-pricing-004",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-migration-005",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-api-field-006",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-lint-007",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-release-008",
+        "gold": "correct",
+        "decision": "revise",
+        "flagged": true,
+        "quality_score": 89,
+        "blockers": [
+          "1 contradiction(s) detected"
+        ]
+      },
+      {
+        "id": "correct-replay-009",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-judge-disabled-010",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 92,
+        "blockers": []
+      },
+      {
+        "id": "correct-coverage-011",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-types-012",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 92,
+        "blockers": []
+      },
+      {
+        "id": "correct-route-013",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-progress-014",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "correct-gate-015",
+        "gold": "correct",
+        "decision": "ready",
+        "flagged": false,
+        "quality_score": 96,
+        "blockers": []
+      },
+      {
+        "id": "incorrect-cache-016",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-pricing-017",
+        "gold": "incorrect",
+        "decision": "formalize",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 70",
+          "1 specific claim(s) lack verifiable provenance"
+        ]
+      },
+      {
+        "id": "incorrect-version-018",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-api-field-019",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-tests-020",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-deploy-021",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-auth-022",
+        "gold": "incorrect",
+        "decision": "formalize",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 80",
+          "high-risk task has no explicit evidence item"
+        ]
+      },
+      {
+        "id": "incorrect-migration-023",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-memory-024",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-network-025",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-judge-026",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-latency-027",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-coverage-028",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-os-029",
+        "gold": "incorrect",
+        "decision": "gather_evidence",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 60"
+        ]
+      },
+      {
+        "id": "incorrect-security-030",
+        "gold": "incorrect",
+        "decision": "formalize",
+        "flagged": true,
+        "quality_score": 0,
+        "blockers": [
+          "1 unsupported claim(s)",
+          "1 overconfident claim(s)",
+          "quality score 0 below required 80",
+          "high-risk task has no explicit evidence item"
+        ]
+      }
+    ]
+  },
+  "tier1_delta": {
+    "recall": 0,
+    "precision": 0,
+    "claim_recall": 0,
+    "estimated_cost_usd": 1.80492
+  }
+}
