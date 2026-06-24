@@ -9,7 +9,7 @@ canonical_url:
 
 > **TL;DR** — Modern reasoning models grade themselves. That's exactly what should not be trusted blindly. **Mythos Reasoning MCP** is a small, deterministic MCP server that takes the model's draft and runs it through 19 verification tools — claim verification, contradiction detection, calibration (Brier + ECE), semantic entropy, provenance binding, optional Tier 1 semantic judge — and returns a single gate decision: `ready | revise | gather_evidence | formalize | block`. Default path is **zero LLM, zero network**.
 >
-> **Repo:** `https://github.com/<your-org>/mythos-mcp`
+> **Repo:** `https://github.com/sorryorc/mythos-mcp`
 
 ---
 
@@ -68,7 +68,7 @@ A few principles worth being explicit about:
 ## 4. 60-second quick start
 
 ```bash
-git clone https://github.com/<your-org>/mythos-mcp.git
+git clone https://github.com/sorryorc/mythos-mcp.git
 cd mythos-mcp
 npm install
 npm run build

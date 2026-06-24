@@ -2,7 +2,7 @@
 
 > **一句话：** 现代推理模型自己给自己打分，这件事本身就不该被盲信。**Mythos Reasoning MCP** 是一个独立、确定性的 MCP 服务端，对模型输出做证据校验、矛盾检测、校准、语义熵、出处绑定、可选 Tier 1 语义判官等 19 项检查，最后给出唯一门禁决策：`ready | revise | gather_evidence | formalize | block`。**默认路径零 LLM、零网络。**
 >
-> **仓库：** `https://github.com/<your-org>/mythos-mcp`
+> **仓库：** `https://github.com/sorryorc/mythos-mcp`
 
 ![封面](./assets/promo/wechat_cover.jpg)
 
@@ -63,7 +63,7 @@ Tier 0 的所有输出都是确定性、可审计、纯本地、无网络。
 ## 四、60 秒上手
 
 ```bash
-git clone https://github.com/<your-org>/mythos-mcp.git
+git clone https://github.com/sorryorc/mythos-mcp.git
 cd mythos-mcp
 npm install
 npm run build

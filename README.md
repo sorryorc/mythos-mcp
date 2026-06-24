@@ -28,7 +28,7 @@ After:   model -> answer -> Mythos gate -> ready | revise | gather_evidence | fo
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-org>/mythos-mcp.git
+git clone https://github.com/sorryorc/mythos-mcp.git
 cd mythos-mcp
 npm install
 npm run build
