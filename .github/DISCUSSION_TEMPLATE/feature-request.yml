@@ -1,0 +1,37 @@
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Got an idea for Mythos MCP? Tell us what you'd like to see.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      placeholder: "e.g. I can't verify claims against a custom knowledge base..."
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would the ideal solution look like?
+      placeholder: "Describe the API, tool, or behavior you'd want."
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Should this be Tier 0 (local) or Tier 1 (network)?
+      options:
+        - Tier 0 — must stay local, no network
+        - Tier 1 — OK to use network / external judge
+        - Either
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Willing to contribute?
+      options:
+        - label: I'd be willing to submit a PR for this

@@ -1,0 +1,38 @@
+title: "[Feedback] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying Mythos MCP! Share what worked, what didn't, or what confused you.
+  - type: textarea
+    id: context
+    attributes:
+      label: What were you trying to do?
+      placeholder: "e.g. I was using mythos_optimize to verify a coding task with 5 claims..."
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Your feedback
+      placeholder: "What worked well? What was confusing? What would make you use it daily?"
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Which tier were you using?
+      options:
+        - Tier 0 only (zero network)
+        - Tier 1 with mythos_judge
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: mode
+    attributes:
+      label: Verification mode used
+      placeholder: "off / lite / standard / deep / max"
+    validations:
+      required: false

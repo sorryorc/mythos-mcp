@@ -1,0 +1,47 @@
+title: "[False Positive] "
+labels: ["false-positive", "gate-tuning"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Tier 0 false positive — the single most valuable signal for gate tuning
+
+        If Tier 0 returned `ready` but the answer turned out wrong, or returned `block` when it should have passed, this is exactly what we need to know.
+        Please paste the payload below so we can reproduce and tune the threshold.
+  - type: textarea
+    id: task
+    attributes:
+      label: Task description
+      placeholder: "What was the model trying to do?"
+    validations:
+      required: true
+  - type: textarea
+    id: payload
+    attributes:
+      label: mythos_optimize payload (claims + evidence)
+      placeholder: "Paste the claims and evidence you passed to mythos_optimize"
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Gate decision returned
+      placeholder: "ready / revise / gather_evidence / formalize / block"
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should the correct decision have been?
+      placeholder: "And why?"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Mythos MCP version
+      placeholder: "run: node dist/index.js --version"
+    validations:
+      required: true
